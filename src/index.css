@@ -1,0 +1,399 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ * GLOBAL STYLES — Cloth Store Template
+ * ─────────────────────────────────────────────────────────────────────────────
+ * HOW TO REBRAND (< 5 minutes):
+ *   1. Change --corp-gold  below  → your brand accent (HSL values)
+ *   2. Update the Google Fonts import → swap for your preferred fonts
+ *   3. Change font-family in body  → match your new fonts
+ *   4. For full color palette, edit :root variables in @layer base
+ *   5. For nav/footer colors, update src/config/theme.config.ts
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .force-light {
+    /* ── Corporate neutral palette (cooler, more trustworthy) ── */
+    --background: 210 20% 98%;
+    --foreground: 220 25% 10%;
+
+    --card: 210 15% 96%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 210 20% 98%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 220 25% 12%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 210 12% 93%;
+    --secondary-foreground: 220 25% 12%;
+
+    --muted: 210 10% 90%;
+    --muted-foreground: 220 10% 42%;
+
+    --accent: 220 25% 12%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 12% / 0.10;
+    --input: 220 15% 12% / 0.08;
+    --ring: 220 25% 12%;
+
+    --radius: 0.5rem;
+
+    /* ── Corporate brand accents ── */
+    --corp-navy: 220 35% 18%;
+    --corp-gold: 38 60% 50%;   /* ← REBRAND: change this to your brand accent color (HSL) */
+    --corp-slate: 215 15% 48%;
+  }
+
+  .dark {
+    --background: 220 20% 6%;
+    --foreground: 210 20% 96%;
+
+    --card: 220 18% 8%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 220 20% 6%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 210 20% 96%;
+    --primary-foreground: 220 25% 12%;
+
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 220 12% 15%;
+    --muted-foreground: 215 10% 58%;
+
+    --accent: 210 20% 96%;
+    --accent-foreground: 220 25% 12%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 96%;
+
+    --border: 210 20% 96% / 0.10;
+    --input: 210 20% 96% / 0.08;
+    --ring: 210 20% 96%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1 {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
+  }
+
+  h2 {
+    @apply font-display text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug;
+  }
+
+  h3 {
+    @apply font-heading text-xl md:text-2xl font-bold leading-snug;
+  }
+
+  h4 {
+    @apply font-heading text-lg md:text-xl font-semibold;
+  }
+
+  p {
+    @apply text-sm md:text-base leading-relaxed;
+    color: hsl(var(--muted-foreground));
+  }
+
+  footer h1, footer h2, footer h3, footer h4, footer h5, footer h6, footer p {
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-heading {
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', 'DM Sans', sans-serif;
+  }
+
+  .text-eyebrow {
+    @apply text-[10px] md:text-xs uppercase tracking-[0.4em] font-semibold text-muted-foreground;
+  }
+
+  /* ── Glass & overlay utilities ── */
+  .glass-light {
+    backdrop-filter: blur(20px);
+    background: hsla(210, 20%, 98%, 0.92);
+  }
+
+  .dark .glass-light {
+    background: hsla(220, 20%, 6%, 0.92);
+  }
+
+  .glass-corporate {
+    backdrop-filter: blur(24px) saturate(1.2);
+    background: hsla(210, 20%, 98%, 0.95);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  }
+
+  .dark .glass-corporate {
+    background: hsla(220, 20%, 6%, 0.95);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2);
+  }
+
+  /* ── Border utilities ── */
+  .subtle-border {
+    border: 1px solid hsla(220, 15%, 12%, 0.08);
+  }
+
+  .dark .subtle-border {
+    border: 1px solid hsla(210, 20%, 96%, 0.08);
+  }
+
+  .subtle-border-strong {
+    border: 1px solid hsla(220, 15%, 12%, 0.18);
+  }
+
+  .dark .subtle-border-strong {
+    border: 1px solid hsla(210, 20%, 96%, 0.18);
+  }
+
+  /* ── Text utilities ── */
+  .text-muted-soft {
+    color: hsla(220, 15%, 12%, 0.45);
+  }
+
+  .dark .text-muted-soft {
+    color: hsla(210, 20%, 96%, 0.45);
+  }
+
+  .text-muted-medium {
+    color: hsla(220, 15%, 12%, 0.65);
+  }
+
+  .dark .text-muted-medium {
+    color: hsla(210, 20%, 96%, 0.65);
+  }
+
+  /* ── Background utilities ── */
+  .bg-soft {
+    background: hsla(220, 15%, 12%, 0.025);
+  }
+
+  .dark .bg-soft {
+    background: hsla(210, 20%, 96%, 0.04);
+  }
+
+  .bg-section-alt {
+    background: hsla(215, 18%, 96%, 1);
+  }
+
+  .dark .bg-section-alt {
+    background: hsla(220, 18%, 8%, 1);
+  }
+
+  /* ── Transitions ── */
+  .ease-elegant {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .transition-elegant {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: 300ms;
+  }
+
+  /* ── Corporate card ── */
+  .corporate-card {
+    background: hsl(var(--background));
+    border: 1px solid hsla(220, 15%, 12%, 0.08);
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.04),
+      0 1px 2px -1px rgb(0 0 0 / 0.04);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .corporate-card:hover {
+    box-shadow:
+      0 10px 25px -5px rgb(0 0 0 / 0.08),
+      0 8px 10px -6px rgb(0 0 0 / 0.04);
+    border-color: hsla(220, 15%, 12%, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .dark .corporate-card {
+    border-color: hsla(210, 20%, 96%, 0.08);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.15);
+  }
+
+  .dark .corporate-card:hover {
+    border-color: hsla(210, 20%, 96%, 0.14);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+  }
+
+  /* ── Section divider ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsla(220, 15%, 12%, 0.12) 20%, hsla(220, 15%, 12%, 0.12) 80%, transparent);
+  }
+
+  .dark .section-divider {
+    background: linear-gradient(90deg, transparent, hsla(210, 20%, 96%, 0.1) 20%, hsla(210, 20%, 96%, 0.1) 80%, transparent);
+  }
+
+  .snap-section {
+    min-height: 100vh;
+  }
+
+  /* ── Scroll-triggered animations ── */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-fade-in-left {
+    animation: fadeInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-fade-in-right {
+    animation: fadeInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* ── Cardboard shadow utilities ── */
+  .cardboard-shadow-right {
+    box-shadow: 12px 12px 30px -5px rgb(0 0 0 / 0.2) !important;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    display: block;
+  }
+
+  .cardboard-shadow-right:hover {
+    box-shadow: 18px 18px 45px -5px rgb(0 0 0 / 0.25) !important;
+    transform: translateY(-8px) !important;
+  }
+
+  .dark .cardboard-shadow-right {
+    box-shadow: 12px 12px 30px -5px rgb(0 0 0 / 0.4) !important;
+  }
+
+  .dark .cardboard-shadow-right:hover {
+    box-shadow: 18px 18px 45px -5px rgb(0 0 0 / 0.6) !important;
+  }
+
+  .cardboard-shadow-left {
+    box-shadow: -12px 12px 30px -5px rgb(0 0 0 / 0.2) !important;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    display: block;
+  }
+
+  .cardboard-shadow-left:hover {
+    box-shadow: -18px 18px 45px -5px rgb(0 0 0 / 0.25) !important;
+    transform: translateY(-8px) !important;
+  }
+
+  .dark .cardboard-shadow-left {
+    box-shadow: -12px 12px 30px -5px rgb(0 0 0 / 0.4) !important;
+  }
+
+  .dark .cardboard-shadow-left:hover {
+    box-shadow: -18px 18px 45px -5px rgb(0 0 0 / 0.6) !important;
+  }
+
+  .cardboard-shadow-flat {
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.15) !important;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    display: block;
+  }
+
+  .cardboard-shadow-flat:hover {
+    box-shadow: 0 20px 45px -10px rgb(0 0 0 / 0.2) !important;
+    transform: translateY(-8px) !important;
+  }
+
+  .dark .cardboard-shadow-flat {
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+  }
+
+  .dark .cardboard-shadow-flat:hover {
+    box-shadow: 0 20px 45px -10px rgb(0 0 0 / 0.6) !important;
+  }
+
+  .glow-accent-shadow {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  }
+
+  .dark .glow-accent-shadow {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  }
+
+  .ui-shadow-soft {
+    box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 6px -1px rgb(0 0 0 / 0.04);
+  }
+
+  .dark .ui-shadow-soft {
+    box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.25);
+  }
+}
+
+/* ── Keyframe animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
